@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-row">
+    <div class="brand"><span class="pulse" aria-hidden="true"></span>TOKEN LAUNCH RADAR</div>
+    <div class="mast-meta" id="mast-meta">sealed DefiLlama snapshot</div>
+  </div>
+  <p class="dek">Every protocol that records no token yet, ranked by what its launch would be worth if its record held — with the farm plan for each one.</p>
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<section class="method" aria-label="How the ranking works">
+  <h2>How a value is built — no names in the model</h2>
+  <ol>
+    <li><strong>Category multiple.</strong> Protocols whose token already trades set the price of TVL: the median market-cap ÷ TVL of the protocol's own category, shrunk toward the all-market median when traded peers are few, clamped between 0.05× and 3×.</li>
+    <li><strong>Momentum.</strong> The 7-day TVL change tilts the multiple: +60% adds about a third, −25% takes about a seventh, anything wilder is clipped.</li>
+    <li><strong>Track record.</strong> Each tokenless year adds a little: a protocol that has run for years at size with no token is a launch candidate, not an oversight.</li>
+    <li><strong>Reach.</strong> TVL spread across more chains adds up to 15%: a launch there lands in more wallets on day one.</li>
+  </ol>
+  <p class="method-note">Implied value = TVL × category multiple × momentum × track record × reach, from the snapshot's figures alone. A protocol "records no token" in the snapshot; that is the record's word, not a promise it has none. The house watchlist — $50M+ TVL, no token recorded, not a wrapped or staked product — is the floor of this board, never its ceiling: every other pre-token protocol down to $5M TVL is ranked too.</p>
+</section>
+
+<main id="app">
+  <div class="controls" id="controls"></div>
+  <div id="board-wrap"></div>
+  <div id="detail-wrap" hidden></div>
+</main>
+
+<footer>
+  <p>Data: DefiLlama protocols snapshot, sealed by the house — the same bytes for every reader. Values are this board's own model output, not a prediction that a token will be issued. Farm plans are starting points; gas and prices move.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
